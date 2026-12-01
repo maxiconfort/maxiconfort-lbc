@@ -1365,7 +1365,7 @@ const _pick=(rng,a)=>a[Math.floor(rng()*a.length)];
 const ACCROCHES=['Neuf','Promo','Arrivage','Offre','Bon plan','À saisir','Nouveau','Top affaire','Exclusif','Stock disponible'];
 const BENEFS_IDF=['livraison rapide','livraison gratuite','livraison offerte','livraison gratuite rapide','dispo immédiate','stock dispo','direct entrepôt','qualité garantie','prix direct','installation possible'];
 // 07/10/2026 (décision Borhen) : « direct fabricant » retiré des titres tant que la source de chaque référence n'est pas confirmée « stock usine / achat direct fabricant ».
-const BENEFS_PROV=['livraison gratuite France entière','livraison France entière','livré chez vous','expédition rapide','partout en France','colis suivi','livraison à domicile'];
+const BENEFS_PROV=['livraison France entière','livré chez vous','expédition rapide','partout en France','colis suivi','livraison à domicile'];
 const FINS=['à ne pas manquer','pour tout budget','idéal chambre','confort garanti','neuf sous emballage','qualité pro','meilleur rapport qualité-prix','prêt à dormir'];
 // V4 : familles de titres ORIENTÉS RECHERCHE par type de produit — ce que tape vraiment l'acheteur.
 // La famille utilisée est tracée (titre_fam) pour identifier plus tard celles qui convertissent le mieux.
@@ -1471,13 +1471,17 @@ const GRILLE_RECAP={
   mat:{'90x190':[[15,99],[20,119]],'90x200':[[15,109],[20,129]],'120x190':189,'140x190':[[15,149],[20,169]],'140x200':179,'160x200':209,'180x200':229},
   som:{'90x190':109,'90x200':119,'120x190':119,'140x190':119,'140x200':129,'160x200':139,'180x200':179}
 };
+// 01/12/2026 (décision Borhen) : en PROVINCE la livraison n'est plus offerte (frais en option sur Leboncoin) ; gratuite en Île-de-France seulement.
+const RC_HEAD_PR=['TOUTE LA COLLECTION MAXICONFORT','NOTRE COLLECTION COMPLÈTE, NEUVE','SOMMIERS, MATELAS, ENSEMBLES, LITS : TOUTE LA GAMME MAXICONFORT','BESOIN D\'UN AUTRE FORMAT ? TOUTE NOTRE GAMME EN UN COUP D\'ŒIL'];
+const RC_PRIX_PR=['Prix défiant toute concurrence, directement depuis notre entrepôt.','Des prix imbattables, sans intermédiaire.','Nos prix défient toute concurrence : comparez, vous verrez.','Prix directs entrepôt : difficile de faire moins cher.'];
+const RC_LIV_PR=['Livraison hors Île-de-France : frais de livraison en supplément, selon le produit.','Envoi en province avec frais de livraison en supplément (selon le produit).','Province : frais de livraison en plus du prix, écrivez-nous pour votre ville.'];
 const _eur=n=>n+' €';
 function _prixRecap(v){return Array.isArray(v)?v.map(x=>_eur(x[1])+' ('+x[0]+' cm)').join(' ou '):_eur(v);}
 function _lineDims(rng,obj,note){return Object.keys(obj).map(k=>k+' '+_prixRecap(obj[k])+(note&&note[k]?' '+note[k]:'')+(k==='120x190'?' (Île-de-France)':''));}
 const RC_HEAD=['TOUTE LA COLLECTION MAXICONFORT, LIVRÉE GRATUITEMENT','NOTRE COLLECTION COMPLÈTE : NEUVE, LIVRÉE GRATUITEMENT','SOMMIERS, MATELAS, ENSEMBLES, LITS : TOUTE LA GAMME MAXICONFORT','BESOIN D\'UN AUTRE FORMAT ? TOUTE NOTRE GAMME EN UN COUP D\'ŒIL','TOUT CE QUE NOUS LIVRONS : LA GAMME MAXICONFORT','🛏️ LA COLLECTION MAXICONFORT, PRIX DIRECTS ET LIVRAISON OFFERTE','NOTRE GAMME NEUVE, À PRIX IMBATTABLES, LIVRAISON OFFERTE'];
 const RC_WEDELIVER=['Nous livrons sommiers, matelas, ensembles matelas + sommier, lits coffre, lits Nico et lits superposés : toute la collection Maxiconfort.','Chez Maxiconfort, on livre aussi les sommiers, les matelas, les ensembles matelas + sommier, les lits coffre, les lits Nico et les superposés.','Sommiers, matelas, ensembles literie, lits coffre, lits Nico, superposés : toute la collection Maxiconfort est livrable.','Vous cherchez un sommier, un matelas, un ensemble matelas + sommier ou un lit coffre ? Toute la collection Maxiconfort est livrée chez vous.','Toute notre collection est livrable : sommiers, matelas, ensembles matelas + sommier, lits coffre, lits Nico et lits superposés.','En plus de cette annonce, nous livrons toute la collection Maxiconfort : sommiers, matelas, ensembles, lits coffre, lits Nico, superposés.'];
 const RC_PRIX=['Prix défiant toute concurrence, directement depuis notre entrepôt.','Des prix imbattables, sans intermédiaire.','Nos prix défient toute concurrence : comparez, vous verrez.','Le meilleur prix, en direct de l\'entrepôt, et la livraison est offerte.','Prix directs entrepôt : difficile de faire moins cher.','Des tarifs serrés, une qualité Maxiconfort, et la livraison gratuite.'];
-const RC_LIV=['Livraison GRATUITE et rapide en Île-de-France, et dans toute la France pour la majeure partie de la gamme (120x190 : Île-de-France).','Livraison offerte, rapide, en Île-de-France comme partout en France (120x190 : Île-de-France uniquement).','Livraison gratuite : rapide sur toute l\'Île-de-France et dans toute la France (sauf 120x190, réservé à l\'Île-de-France).','Nous livrons gratuitement, vite, en Île-de-France et dans toute la France (le 120x190 est livré en Île-de-France).'];
+const RC_LIV=['Livraison GRATUITE et rapide en Île-de-France. Ailleurs en France : selon le produit, avec frais de livraison.','Livraison offerte et rapide en Île-de-France ; hors Île-de-France, selon le produit et avec frais.','En Île-de-France, la livraison est gratuite et rapide. Autres régions : nous consulter, frais en supplément.'];
 const RC_END=['Une autre taille ? Écrivez-nous, on vous répond vite.','Donnez-nous votre taille, on s\'occupe du reste.','Un message suffit pour réserver ou poser vos questions.','Écrivez-nous votre ville et votre taille : on vous organise la livraison.','Besoin d\'un conseil ? Envoyez-nous un message, réponse rapide.'];
 function genCatalog(rng,isPr,r){
   const sep='━━━━━━━━━━━━━━━━━━━━━━';
@@ -1490,14 +1494,15 @@ function genCatalog(rng,isPr,r){
     ['Lits superposés',['2 places 90x190 149 €','2+1 places 204 €']]
   ];
   const order=_shuffle(rng,fams);
-  const head=_pick(rng,RC_HEAD),we=_pick(rng,RC_WEDELIVER),px=_pick(rng,RC_PRIX),liv=_pick(rng,RC_LIV),end=_pick(rng,RC_END);
+  const head=_pick(rng,isPr?RC_HEAD_PR:RC_HEAD),we=_pick(rng,RC_WEDELIVER),px=_pick(rng,isPr?RC_PRIX_PR:RC_PRIX),liv=_pick(rng,isPr?RC_LIV_PR:RC_LIV),end=_pick(rng,RC_END);
   const style=Math.floor(rng()*3);
   let body;
   if(style===0)body=order.map(f=>'• '+f[0]+' : '+f[1].join(' · ')).join('\n');
   else if(style===1)body=order.map(f=>f[0]+' — '+f[1].join(', ')).join('\n');
   else body=order.map(f=>'▸ '+f[0]+'\n   '+f[1].join('  |  ')).join('\n');
-  const out=[sep,head,we,'(Prix TTC en euros)',body,px,liv,end];
-  if(rng()<0.5){out.splice(2,2,we+' (prix TTC en euros)');}
+  const mention=isPr?'(Prix TTC en euros, hors frais de livraison)':'(Prix TTC en euros)';
+  const out=[sep,head,we,mention,body,px,liv,end];
+  if(rng()<0.5){out.splice(2,2,we+(isPr?' (prix TTC en euros, hors frais de livraison)':' (prix TTC en euros)'));}
   return out.join('\n');
 }
 function genDescription(r){
@@ -1615,10 +1620,10 @@ function genDescription(r){
   const intro=dejaDim?[`${name} — neuf, sous emballage.`,`${name}. Neuf, jamais servi.`,`Découvrez notre ${name}, qualité Maxiconfort.`,`${name} disponible immédiatement.`]:[`${name} ${r.dim} — neuf, sous emballage.`,`${name}, ${r.dim}. Neuf, jamais servi.`,`Découvrez notre ${name} ${r.dim}, qualité Maxiconfort.`,`${name} ${r.dim} disponible immédiatement.`];
   const idfSeul=(/120\s*x\s*190/.test(String(r.dim||''))); // 120x190 : Île-de-France uniquement
   const liv=isPr
-    ?[`Livraison GRATUITE dans toute la France — ${r.ville} et alentours.`,`Livraison offerte et rapide partout en France, colis suivi.`,`Livré gratuitement chez vous, où que vous soyez en France.`,`Expédition rapide et gratuite dans toute la France.`]
+    ?[`Livraison dans toute la France, frais de livraison en supplément — ${r.ville} et alentours.`,`Expédition rapide partout en France, colis suivi. Frais de livraison en supplément.`,`Livré chez vous, où que vous soyez en France : frais de livraison en plus du prix.`,`Envoi vers ${r.ville} avec frais de livraison en supplément.`]
     :(idfSeul
       ?[`Livraison GRATUITE et rapide sur ${r.ville} et toute l'Île-de-France.`,`Livraison offerte à ${r.ville} et dans tout le secteur : notre équipe vous livre vite.`,`Dispo pour ${r.ville} et alentours — livraison gratuite et express en Île-de-France.`]
-      :[`Livraison GRATUITE et rapide sur ${r.ville}, toute l'Île-de-France et dans toute la France.`,`Livraison offerte à ${r.ville} et alentours, mais aussi partout en France.`,`Dispo pour ${r.ville} : livraison gratuite et express en Île-de-France, rapide dans toute la France.`]);
+      :[`Livraison GRATUITE et rapide sur ${r.ville} et toute l'Île-de-France.`,`Livraison offerte à ${r.ville} et alentours.`,`Dispo pour ${r.ville} : livraison gratuite et express en Île-de-France.`]);
   const cta=["Contactez-nous pour toute information ou pour réserver.","Disponible dès maintenant — écrivez-nous.","Réservez le vôtre dès aujourd'hui.","Une question ? Écrivez-nous, réponse rapide."];
   const b1=_pick(rng,ben),b2=_pick(rng,ben.filter(x=>x!==b1));
   return [
@@ -1627,7 +1632,7 @@ function genDescription(r){
     ...B,'',
     b1,b2,'',
     _pick(rng,liv),'',
-    _pick(rng,RC_PRIX),'',
+    _pick(rng,isPr?RC_PRIX_PR:RC_PRIX),'',
     '✅ Garantie légale 2 ans  ·  ✅ 14 jours pour changer d\'avis  ·  vendeur professionnel Maxiconfort',
     '',
     _pick(rng,cta),'',

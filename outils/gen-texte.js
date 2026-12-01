@@ -7,7 +7,7 @@
 //  --ville  : ville de l'annonce (localisation réelle)
 //  --prov   : annonce province (sinon Île-de-France)
 //  --log    : ajoute une ligne à suivi-forfait-pro/TEXTES-UTILISES.md (registre anti-doublons) et refuse si la 1ère phrase existe déjà
-// Règle (Borhen 15/11/2026) : livraison GRATUITE, prix défiant toute concurrence, récap de toute la collection avec les prix de la grille ; aucun doublon.
+// Règle (Borhen 15/11/2026, modifiée le 01/12 : province = frais de livraison en supplément) : livraison gratuite en Île-de-France, prix défiant toute concurrence, récap de toute la collection avec les prix de la grille ; aucun doublon.
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const args=process.argv.slice(2),get=k=>{const i=args.indexOf('--'+k);return i>=0?args[i+1]:undefined;},has=k=>args.includes('--'+k);
 const root=path.join(__dirname,'..');
