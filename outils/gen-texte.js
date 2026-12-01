@@ -20,7 +20,7 @@ if(!id||!produit||!dim||!ville){console.error('usage: --id ID --produit "…" --
 const prov=has('prov');
 const r={id:String(id),produit,dim,ville,dept:prov?'PROV':'IDF'};
 if(get('couleur'))r.couleur=get('couleur'); // --couleur noir|blanc|gris… (revêtement/coloris réel de l'annonce)
-if(get('prix'))r.prix=get('prix'); // --prix 199 : 140x190 = 15 cm par défaut, 20 cm seulement à 259/179
+if(get('prix'))r.prix=get('prix'); // --prix 199 : 140x190 : 20 cm à 269 (ensemble) ou 169 (matelas), sinon 15 cm ; Nico 140 : 20 cm à 349
 const titre=f.genTitre(produit,dim,ville,prov,String(id)),desc=f.genDescription(r);
 if(has('log')){
   const reg=path.join(root,'suivi-forfait-pro','TEXTES-UTILISES.md');

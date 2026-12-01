@@ -1465,13 +1465,15 @@ const MAT_END=['Donnez-nous votre taille, on a le matelas qu\'il vous faut !','B
 // 15/11/2026 (décision Borhen) : CHAQUE annonce joue sur nos forces — livraison GRATUITE, prix défiant toute concurrence, livraison rapide IDF + France,
 // et RÉCAP COMPLET de la collection avec les prix de la grille. Aucun texte identique : tout est tiré au sort (seed = id de l'annonce).
 // GARDE-FOU : les références 120x190 sont livrées en Île-de-France uniquement (décision du 06/10/2026) → jamais « toute la France » pour elles.
+// Grille du 30/11/2026. Deux épaisseurs : [[cm, prix], …] ; une seule : prix.
 const GRILLE_RECAP={
-  ens:{'90x190':179,'90x200':189,'120x190':259,'140x190':199,'140x200':289,'160x200':279,'180x200':339},
-  mat:{'90x190':109,'90x200':119,'120x190':179,'140x190':149,'140x200':199,'160x200':209,'180x200':229},
-  som:{'90x190':99,'90x200':109,'120x190':109,'140x190':119,'140x200':129,'160x200':139,'180x200':169}
+  ens:{'90x190':[[15,159],[20,179]],'90x200':[[15,189],[20,199]],'120x190':259,'140x190':[[15,199],[20,269]],'140x200':279,'160x200':279,'180x200':299},
+  mat:{'90x190':[[15,99],[20,119]],'90x200':[[15,109],[20,129]],'120x190':189,'140x190':[[15,149],[20,169]],'140x200':179,'160x200':209,'180x200':229},
+  som:{'90x190':109,'90x200':119,'120x190':119,'140x190':119,'140x200':129,'160x200':139,'180x200':179}
 };
 const _eur=n=>n+' €';
-function _lineDims(rng,obj,note){return Object.keys(obj).map(k=>k+' '+_eur(obj[k])+(note&&note[k]?' '+note[k]:'')+(k==='120x190'?' (Île-de-France)':''));}
+function _prixRecap(v){return Array.isArray(v)?v.map(x=>_eur(x[1])+' ('+x[0]+' cm)').join(' ou '):_eur(v);}
+function _lineDims(rng,obj,note){return Object.keys(obj).map(k=>k+' '+_prixRecap(obj[k])+(note&&note[k]?' '+note[k]:'')+(k==='120x190'?' (Île-de-France)':''));}
 const RC_HEAD=['TOUTE LA COLLECTION MAXICONFORT, LIVRÉE GRATUITEMENT','NOTRE COLLECTION COMPLÈTE : NEUVE, LIVRÉE GRATUITEMENT','SOMMIERS, MATELAS, ENSEMBLES, LITS : TOUTE LA GAMME MAXICONFORT','BESOIN D\'UN AUTRE FORMAT ? TOUTE NOTRE GAMME EN UN COUP D\'ŒIL','TOUT CE QUE NOUS LIVRONS : LA GAMME MAXICONFORT','🛏️ LA COLLECTION MAXICONFORT, PRIX DIRECTS ET LIVRAISON OFFERTE','NOTRE GAMME NEUVE, À PRIX IMBATTABLES, LIVRAISON OFFERTE'];
 const RC_WEDELIVER=['Nous livrons sommiers, matelas, ensembles matelas + sommier, lits coffre, lits Nico et lits superposés : toute la collection Maxiconfort.','Chez Maxiconfort, on livre aussi les sommiers, les matelas, les ensembles matelas + sommier, les lits coffre, les lits Nico et les superposés.','Sommiers, matelas, ensembles literie, lits coffre, lits Nico, superposés : toute la collection Maxiconfort est livrable.','Vous cherchez un sommier, un matelas, un ensemble matelas + sommier ou un lit coffre ? Toute la collection Maxiconfort est livrée chez vous.','Toute notre collection est livrable : sommiers, matelas, ensembles matelas + sommier, lits coffre, lits Nico et lits superposés.','En plus de cette annonce, nous livrons toute la collection Maxiconfort : sommiers, matelas, ensembles, lits coffre, lits Nico, superposés.'];
 const RC_PRIX=['Prix défiant toute concurrence, directement depuis notre entrepôt.','Des prix imbattables, sans intermédiaire.','Nos prix défient toute concurrence : comparez, vous verrez.','Le meilleur prix, en direct de l\'entrepôt, et la livraison est offerte.','Prix directs entrepôt : difficile de faire moins cher.','Des tarifs serrés, une qualité Maxiconfort, et la livraison gratuite.'];
@@ -1483,9 +1485,9 @@ function genCatalog(rng,isPr,r){
     ['Ensembles matelas + sommier',_lineDims(rng,GRILLE_RECAP.ens)],
     ['Matelas',_lineDims(rng,GRILLE_RECAP.mat)],
     ['Sommiers',_lineDims(rng,GRILLE_RECAP.som)],
-    ['Lits coffre',['140x190 269 € seul / 349 € avec matelas','160x200 309 € seul / 399 € avec matelas']],
-    ['Lits Nico',['140x190 209 € seul / 279 € avec matelas','160x200 249 € seul / 299 € avec matelas']],
-    ['Lit superposé',['149 €']]
+    ['Lits coffre',['140x190 289 € seul / 399 € avec matelas 15 cm','160x200 noir 309 € seul / blanc 329 € seul']],
+    ['Lits Nico',['140x190 189 € seul / 299 € avec matelas 15 cm / 349 € avec matelas 20 cm','160x200 229 € seul']],
+    ['Lits superposés',['2 places 90x190 149 €','2+1 places 204 €']]
   ];
   const order=_shuffle(rng,fams);
   const head=_pick(rng,RC_HEAD),we=_pick(rng,RC_WEDELIVER),px=_pick(rng,RC_PRIX),liv=_pick(rng,RC_LIV),end=_pick(rng,RC_END);
@@ -1524,7 +1526,7 @@ function genDescription(r){
     add('Type','ensemble matelas + sommier (literie complète)');
     add('Dimensions',dimP);
     const px=Number(r.prix)||0,dim190=/140\s*x\s*190/.test(String(r.dim||''));
-    const thickDep=thick||(dim190?((px===259||px===179)?20:15):MAT_ROULE.test((String(r.dim||'').match(/\d{2,3}\s*x\s*\d{3}/)||[''])[0].replace(/\s/g,''))?20:0); // 140x190 et 160x200 de dépannage : 20 cm
+    const thickDep=thick||(dim190?([169,179,259,269].includes(px)?20:15):MAT_ROULE.test((String(r.dim||'').match(/\d{2,3}\s*x\s*\d{3}/)||[''])[0].replace(/\s/g,''))?20:0); // 140x190 et 160x200 de dépannage : 20 cm
     add('Matelas',[/matelas blanc/i.test(name)?'blanc':'',thickDep?'épaisseur '+thickDep+' cm':''].filter(Boolean).join(', '));
     add('Sommier','lattes multiplis haute résistance');
     add('Garantie','2 ans (garantie légale de conformité)');
@@ -1557,7 +1559,7 @@ function genDescription(r){
     add('Dimensions couchage',dimP);
     add('Revêtement','simili cuir'+(coul?' '+coul:''));
     // 06/10/2026 : le matelas des packs Nico vient du fournisseur de dépannage — on n'annonce que l'épaisseur (ni mémoire de forme, ni OEKO-TEX, ni marque)
-    const nicoCm=/140\s*x\s*190/.test(String(r.dim||''))?15:20; // 140x190 = 15 cm (règle Borhen)
+    const nicoCm=/140\s*x\s*190/.test(String(r.dim||''))?(Number(r.prix)===349?20:15):20; // 140x190 : 15 cm (299 €), 20 cm à 349 € (grille du 30/11)
     if(avecMat)add('Matelas','INCLUS — épaisseur '+nicoCm+' cm');else add('Matelas','non inclus');
     add('Garantie','2 ans (garantie légale de conformité)');
     add('État','neuf, emballé');
